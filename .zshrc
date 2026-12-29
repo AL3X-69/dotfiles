@@ -120,7 +120,7 @@ source $ZSH/oh-my-zsh.sh
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
 #export GEM_HOME="$(gem env user_gemhome)"
-export PATH="$PATH:/home/alex6/.spicetify:$GEM_HOME/bin"
+export PATH="$PATH:/home/alex6/.spicetify:$GEM_HOME/bin:/home/alex6/.local/bin"
 export PIPENV_VENV_IN_PROJECT=1
 
 alias vim=nvim

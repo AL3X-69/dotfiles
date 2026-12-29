@@ -1,4 +1,7 @@
 {
     "sumneko-lua.enableNvimLuaDev": true,
-    "tsserver.tsdk": ".yarn/sdks/typescript/lib"
+    "tsserver.log": "verbose",
+    "json.schemaDownload.trustedDomains": {
+      "https://www.schemastore.org": true
+    }
 }

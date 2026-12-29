@@ -19,15 +19,19 @@ local apps = {
 
 local autostart = {
     "systemctl --user start hyprpolkitagent",
-    "waybar",
-    "wpaperd",
-    "wl-paste --watch cliphist store",
+--    "waybar",
+--    "wpaperd",
+    "hyprpaper",
+    "hyprsunset",
+    "wl-paste --type text --watch cliphist store",
+    "wl-paste --type image --watch cliphist store",
     "hypridle",
     "thunar --daemon",
-    "nm-applet",
-    "swayosd-server",
-    dirs.scripts .. "/batterynotify.sh",
-    "dunst"
+    "/home/alex6/.local/bin/colorshell",
+--    "nm-applet",
+--    "swayosd-server",
+--    dirs.scripts .. "/batterynotify.sh"
+--    "dunst"
 }
 
 -- Quick functions
@@ -39,6 +43,7 @@ local e = hl.dsp.exec_cmd
 local wr = hl.window_rule
 
 -- AUTOSTART
+hl.env("WALLPAPERS", "/home/alex6/Images/wallpapers")
 hl.on("hyprland.start", function ()
     for _, v in ipairs(autostart) do exec(v) end
     hl.dispatch(hl.dsp.focus({ workspace = 1 }))
@@ -154,7 +159,7 @@ b("XF86MonBrightnessDown", e(dirs.scripts .. "/brightness.sh d"), { locked = tru
 -- Utilities
 bm("ALT + P", e("hyprpicker -an"))
 bm("V", e("cliphist list | " .. apps.menu .. " | cliphist decode | wl-copy"))
-bm("P", e("grimblast -n -f copy area"))
+bm("P", e("colorshell screenshot"))
 bm("SHIFT + P", e("grimblast -n -f copysave area"))
 bm("ALT + SHIFT + P", e("grimblast -n -f edit area"))
 
@@ -165,7 +170,7 @@ bm("ALT + Right", e("wpaperctl next"))
 -- WINDOWRULES
 local function concat(...)
     local r = "^("
-    for _, v in ipairs(...) do
+    for _, v in ipairs({...}) do
         r = r .. v .. ")$|^("
     end
     return r:sub(1, -4)
@@ -208,7 +213,7 @@ wr({
             "blueman-manager",
             "nm-connection-editor",
             "zenity",
-            "xdg-portal-gtk",
+            "xdg-desktop-portal-gtk",
             "steam_proton"
         )
     },
