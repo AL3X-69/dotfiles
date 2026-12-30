@@ -130,3 +130,4 @@ alias sl=sl -Gd
 
 export EDITOR=/usr/bin/nvim
 export GRIMBLAST_EDITOR=org.gimp.GIMP
+

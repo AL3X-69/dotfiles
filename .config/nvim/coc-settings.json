@@ -1,7 +1,7 @@
 {
-    "sumneko-lua.enableNvimLuaDev": true,
-    "tsserver.log": "verbose",
+    "luals.nvimLua.enable": true,
     "json.schemaDownload.trustedDomains": {
-      "https://www.schemastore.org": true
+      "https://www.schemastore.org": true,
+      "https://raw.githubusercontent.com": true
     }
 }
