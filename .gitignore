@@ -5,5 +5,10 @@
 .config/hypr/workspaces.lua
 .config/waybar/colors.css
 .config/nvim/lazy-lock.json
+.config/nvim/lua/plugins/headers.lua
+.config/kitty/themes
 
 *.bak
+.idea
+# WIP
+ags

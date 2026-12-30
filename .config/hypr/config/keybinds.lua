@@ -1,9 +1,9 @@
 local mainMod = _G.mainMod or "SUPER"
 local terminal = _G.terminal or "kitty"
 
-function get_hostname()
+local function get_hostname()
     local f, err = io.open("/etc/hostname", "r")
-    if not f then 
+    if not f then
         hl.notification.create({text = "cannot read hostname, err = " .. err, timeout = 10000, icon = "err"})
         return ""
     end
@@ -19,16 +19,10 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-hl.bind(mainMod .. " + SHIFT + CTRL + Left", hl.dsp.window.resize({ x = -50, y = 0, relative = true }), { repeating = true })
-hl.bind(mainMod .. " + SHIFT + CTRL + Right", hl.dsp.window.resize({ x = 50, y = 0, relative = true }), { repeating = true })
-hl.bind(mainMod .. " + SHIFT + CTRL + Up", hl.dsp.window.resize({ x = 0, y = -50, relative = true }), { repeating = true })
-hl.bind(mainMod .. " + SHIFT + CTRL + Down", hl.dsp.window.resize({ x = 0, y = 50, relative = true }), { repeating = true })
-
--- TODO: fix using combined method
---[[hl.bind(mainMod .. " + CTRL + Left", hl.dsp.window.move({ direction = "l" }))
-hl.bind(mainMod .. " + CTRL + Right", hl.dsp.window.move({ direction = "r" }))
-hl.bind(mainMod .. " + CTRL + Up", hl.dsp.window.move({ direction = "u" }))
-hl.bind(mainMod .. " + CTRL + Down", hl.dsp.window.move({ direction = "d" }))]]--
+hl.bind(mainMod .. " + SHIFT + CTRL + Left", hl.dsp.window.move(hl.get_active_window().floating and { x = -30, y = 0 } or { direction = "l" }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + CTRL + Right", hl.dsp.window.move(hl.get_active_window().floating and { x = 30, y = 0 } or { direction = "r" }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + CTRL + Up", hl.dsp.window.move(hl.get_active_window().floating and { x = 0, y = -30 } or { direction = "u" }), { repeating = true })
+hl.bind(mainMod .. " + SHIFT + CTRL + Down", hl.dsp.window.move(hl.get_active_window().floating and { x = 0, y = 30 } or { direction = "d" }), { repeating = true })
 
 hl.bind(mainMod .. " + Left", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + Right", hl.dsp.focus({ direction = "right" }))
@@ -37,6 +31,7 @@ hl.bind(mainMod .. " + Down", hl.dsp.focus({ direction = "down" }))
 
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind("ALT + F4", hl.dsp.window.kill())
+hl.bind(mainMod .. " + Delete", hl.dsp.exit())
 hl.bind(mainMod .. " + ALT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 
@@ -71,22 +66,26 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("serpantinum msg toggle launcher"))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("serpantinum msg toggle music"))
 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("serpantinum msg toggle system"))
 hl.bind(backupMod .. " + W", hl.dsp.exec_cmd("serpantinum msg toggle wallpaper"))
-hl.bind(backupMod .. " + S", hl.dsp.exec_cmd("serpantinum msg toggle calendar"))
+hl.bind(mainMod .. " + TWOSUPERIOR", hl.dsp.exec_cmd("serpantinum msg toggle calendar"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("serpantinum msg toggle network"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("serpantinum msg toggle volume"))
 hl.bind(mainMod .. " + H", hl.dsp.exec_cmd("serpantinum msg toggle settings"))
 hl.bind(mainMod .. " + COMMA", hl.dsp.exec_cmd("serpantinum msg bar autohide"))
 
+hl.bind(mainMod .. " + Semicolon", hl.dsp.exec_cmd("flatpak run it.mijorus.smile"))
+hl.bind(mainMod .. " + ALT + P", hl.dsp.exec_cmd("hyprpicker -an"))
+
+local azerty_keys = {"AMPERSAND", "EACUTE", "QUOTEDBL", "APOSTROPHE", "PARENLEFT", "MINUS", "EGRAVE", "UNDERSCORE", "CCEDILLA", "AGRAVE"}
+
 for i = 1, 10 do
   local ws = tostring(i)
-  local key = tostring(i % 10)
+  local key = azerty_keys[i]
   hl.bind(mainMod .. " + " .. key, hl.dsp.exec_cmd("serpantinum msg workspace " .. ws))
   hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.exec_cmd("serpantinum msg workspace " .. ws .. " move"))
 end
 
-function focus_r(offset, move)
+local function focus_r(offset, move)
     local r = hl.get_active_workspace().id
-    
     hl.dispatch(hl.dsp.exec_cmd("serpantinum msg workspace " .. r + offset .. (move and " move" or "")))
 end
 
@@ -95,4 +94,5 @@ hl.bind(mainMod .. " + CTRL + ALT + Left", function() focus_r(-1, true) end)
 hl.bind(mainMod .. " + CTRL + Right", function() focus_r(1, false) end)
 hl.bind(mainMod .. " + CTRL + Left", function() focus_r(-1, false) end)
 hl.bind(mainMod .. " + CTRL + Down", hl.dsp.focus({workspace = "empty"}))
-
+hl.bind(backupMod .. " + S", hl.dsp.focus({workspace = "special"}))
+hl.bind(backupMod .. " + SHIFT + S", hl.dsp.window.move({workspace = "special"}))
